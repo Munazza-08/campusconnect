@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Tech Fest 2025",
+    "category": "Tech",
+    "desc": "Annual technology festival featuring hackathons, project exhibitions, and guest lectures from industry experts.",
+    "venue": "Main Seminar Hall",
+    "time": "10:00 AM – 5:00 PM",
+    "date": "Today",
+    "lat": 16.3095,
+    "lng": 80.4350,
+    "landmark": "Block A, Ground Floor, near the Library entrance"
+  },
+  {
+    "id": 2,
+    "name": "Cultural Dance Night",
+    "category": "Cultural",
+    "desc": "A spectacular showcase of classical and contemporary dance forms performed by students from all departments.",
+    "venue": "College Auditorium",
+    "time": "6:00 PM – 9:00 PM",
+    "date": "Today",
+    "lat": 16.3085,
+    "lng": 80.4340,
+    "landmark": "Central Campus, next to the Cafeteria"
+  },
+  {
+    "id": 3,
+    "name": "Inter-College Cricket",
+    "category": "Sports",
+    "desc": "Inter-college cricket tournament. Come support our team in the quarter-finals match against City College.",
+    "venue": "Sports Ground",
+    "time": "8:00 AM – 1:00 PM",
+    "date": "Today",
+    "lat": 16.3110,
+    "lng": 80.4365,
+    "landmark": "Behind Block C, North Campus"
+  },
+  {
+    "id": 4,
+    "name": "AI & Machine Learning Seminar",
+    "category": "Seminar",
+    "desc": "Guest lecture by Dr. Priya Sharma on practical applications of AI in modern software development.",
+    "venue": "CSE Seminar Room 204",
+    "time": "2:00 PM – 4:00 PM",
+    "date": "Today",
+    "lat": 16.3100,
+    "lng": 80.4355,
+    "landmark": "Block B, 2nd Floor, Room 204"
+  },
+  {
+    "id": 5,
+    "name": "Robotics Workshop",
+    "category": "Tech",
+    "desc": "Hands-on workshop on building autonomous robots using Arduino and Raspberry Pi. Limited seats — register fast!",
+    "venue": "ECE Lab 3",
+    "time": "11:00 AM – 3:00 PM",
+    "date": "Today",
+    "lat": 16.3098,
+    "lng": 80.4358,
+    "landmark": "Block D, 1st Floor, ECE Department"
+  },
+  {
+    "id": 6,
+    "name": "Photography Contest",
+    "category": "Cultural",
+    "desc": "Annual campus photography competition. Theme: 'Faces of Campus Life'. Submit your entries at the venue.",
+    "venue": "Art Gallery Hall",
+    "time": "12:00 PM – 6:00 PM",
+    "date": "Today",
+    "lat": 16.3088,
+    "lng": 80.4345,
+    "landmark": "Block A, Basement, near East Entrance"
+  }
+]

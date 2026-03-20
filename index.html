@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusConnect</title>
+    <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ─── -->
+  <nav>
+    <div class="logo">
+      <div class="logo-dot"></div>
+      Campus<span>Connect</span>
+    </div>
+    
+    <ul class="nav-links">
+      <li><a href="#" class="active">Events</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-tag">
+      <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+      Live · 6 Events Today
+    </div>
+    <h1>Every event,<br><em>one place.</em></h1>
+    <p>Discover college programs, find venues, and navigate your campus — all in real time.</p>
+
+    <div class="search-wrap">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="search" placeholder="Search events, venues, categories…" oninput="filterEvents()" />
+    </div>
+  </div>
+  
+  <!-- ─── MAIN SECTION ─── -->
+  <div class="section">
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-num" id="stat-total">–</span>
+        <span class="stat-label">Total Events</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Venues</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Departments</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-today">–</span>
+        <span class="stat-label">Today</span>
+      </div>
+    </div>
+
+    <!-- Filter Tabs + Count -->
+    <div class="section-header">
+      <h2 class="section-title">Upcoming Events</h2>
+      <span class="section-count" id="event-count"></span>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="setFilter('all', this)">All</button>
+      <button class="tab-btn" onclick="setFilter('Tech', this)">⚡ Tech</button>
+      <button class="tab-btn" onclick="setFilter('Cultural', this)">🎭 Cultural</button>
+      <button class="tab-btn" onclick="setFilter('Sports', this)">🏆 Sports</button>
+      <button class="tab-btn" onclick="setFilter('Seminar', this)">📚 Seminar</button>
+    </div>
+
+    <!-- Events Grid -->
+    <div class="events-grid" id="events-grid"></div>
+
+    <!-- No Results -->
+    <div class="no-results" id="no-results">
+      <h3>No events found</h3>
+      <p>Try a different search term or category filter.</p>
+    </div>
+
+  </div><!-- end .section -->
+<!-- ─── SCHEDULE SECTION ───
+<div class="section" id="schedule">
+
+  <div class="section-header">
+    <h2 class="section-title">Event Schedule</h2>
+  </div>
+
+  <div class="schedule-controls">
+    <select id="schedule-date">
+      <option value="">Select Date</option>
+      <option value="Today">Today</option>
+    </select>
+
+    <select id="schedule-time">
+      <option value="">Select Time</option>
+      <option value="morning">Morning</option>
+      <option value="afternoon">Afternoon</option>
+      <option value="evening">Evening</option>
+    </select>
+  </div>
+
+  <div class="events-grid" id="schedule-events"></div>
+
+</div> -->
+  <!-- ─── NAVIGATION MAP MODAL ─── -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div>
+          <span class="modal-title" id="modal-title">Venue Map</span>
+          <div class="modal-subtitle" id="modal-subtitle"></div>
+        </div>
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      </div>
+
+      <!-- ETA Bar (walk time / distance / arrival) -->
+      <div class="eta-bar" id="eta-bar" style="display:none">
+        <div class="eta-item">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+          </svg>
+          <span id="eta-time">–</span>
+          <span class="eta-label">walk</span>
+        </div>
+        <div class="eta-divider"></div>
+        <div class="eta-item">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+          </svg>
+          <span id="eta-dist">–</span>
+          <span class="eta-label">away</span>
+        </div>
+        <div class="eta-divider"></div>
+        <div class="eta-item">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span id="eta-arrival">–</span>
+          <span class="eta-label">arrival</span>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+
+        <!-- Map -->
+        <div id="map"></div>
+
+        <!-- Location detection status -->
+        <div class="loc-status" id="loc-status">
+          <div class="loc-spinner" id="loc-spinner"></div>
+          <span id="loc-msg">Detecting your location…</span>
+          <button class="loc-retry" id="loc-retry" onclick="retryLocation()" style="display:none">Retry</button>
+        </div>
+
+        <!-- Turn-by-turn directions -->
+        <div class="directions-panel" id="directions-panel" style="display:none">
+          <div class="dir-header">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            Turn-by-turn directions
+          </div>
+          <ol class="dir-steps" id="dir-steps"></ol>
+        </div>
+
+        <!-- Venue Info -->
+        <div class="venue-info" id="venue-info"></div>
+
+        <!-- Action Buttons -->
+        <div class="modal-actions">
+          <button class="btn btn-primary" onclick="openGoogleMaps()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            Open in Google Maps
+          </button>
+          <button class="btn btn-ghost" onclick="centerMap()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+            </svg>
+            Re-center
+          </button>
+        </div>
+
+      </div><!-- end .modal-body -->
+    </div><!-- end .modal -->
+  </div><!-- end .modal-overlay -->
+
+  <!-- ─── TOAST NOTIFICATION ─── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    Built with ♥ · <span>CampusConnect</span> · Your campus, connected
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- App JS -->
+  <!-- <script src="js/app.js"></script> -->
+  <script src="app.js"></script>
+</body>
+</html>

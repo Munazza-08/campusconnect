@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect Schedule</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Campus<span>Connect</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Events</a></li>
+    <li><a href="schedule.html" class="active">Schedule</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+
+<div class="section">
+
+<h2>Event Schedule</h2>
+
+<div class="schedule-controls">
+<select id="dateSelect">
+<option value="">Tomorrow</option>
+<option value="Today">Today</option>
+</select>
+
+<select id="timeSelect">
+<option value="">Select Time</option>
+<option value="morning">Morning</option>
+<option value="afternoon">Afternoon</option>
+<option value="evening">Evening</option>
+</select>
+</div>
+
+<div class="events-grid" id="schedule-grid"></div>
+
+</div>
+
+<script src="app.js"></script>
+
+<script>
+
+async function loadSchedule(){
+
+ const res = await fetch('./data/events.json');
+ const events = await res.json();
+
+ const dateSelect = document.getElementById("dateSelect");
+ const timeSelect = document.getElementById("timeSelect");
+ const grid = document.getElementById("schedule-grid");
+
+ function getTimeSlot(time){
+
+  const start = time.split("–")[0].trim(); 
+  // "6:00 PM"
+
+  const hour = parseInt(start.split(":")[0]); 
+  const period = start.includes("PM") ? "PM" : "AM";
+
+  let h = hour;
+
+  if(period === "PM" && hour !== 12){
+      h = hour + 12;
+  }
+
+  if(h < 12) return "morning";
+  if(h < 17) return "afternoon";
+  return "evening";
+}
+ function render(){
+
+   const date = dateSelect.value;
+   const time = timeSelect.value;
+
+   if(!date || !time){
+     grid.innerHTML = "";
+     return;
+   }
+
+   const filtered = events.filter(e=>{
+      const slot = getTimeSlot(e.time);
+      return e.date === date && slot === time;
+   });
+
+   grid.innerHTML = filtered.map(e => `
+   <div class="event-card">
+      <div class="card-category">${e.category}</div>
+      <div class="card-title">${e.name}</div>
+      <div class="card-desc">${e.desc}</div>
+      <div class="card-meta">
+         <div>📍 ${e.venue}</div>
+         <div>⏰ ${e.time}</div>
+      </div>
+   </div>
+   `).join("");
+ }
+
+ dateSelect.addEventListener("change",render);
+ timeSelect.addEventListener("change",render);
+
+}
+
+loadSchedule();
+
+</script>
+
+</body>
+</html>
